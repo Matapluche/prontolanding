@@ -1,0 +1,339 @@
+---
+import { Icon } from 'astro-icon/components';
+import Headline from '~/components/ui/Headline.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+
+const WEBHOOK_URL =
+  import.meta.env.PUBLIC_N8N_WEBHOOK_URL ?? 'https://vmi3293433.contaboserver.net/webhook/pronto-landing-request';
+
+const businessTypes = [
+  { value: 'restaurante', label: 'Restaurante' },
+  { value: 'comida_rapida', label: 'Comida rápida' },
+  { value: 'cafeteria', label: 'Cafetería / Panadería' },
+  { value: 'tienda', label: 'Tienda / Minimercado' },
+  { value: 'otro', label: 'Otro' },
+];
+
+const inputClass =
+  'py-3 px-4 block w-full text-md rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900 transition focus:outline-none focus:ring-2 focus:ring-[#2563EB]/30 focus:border-[#2563EB]';
+---
+
+<WidgetWrapper id="solicitar-acceso" containerClass="max-w-7xl">
+  <Fragment slot="bg">
+    <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
+  </Fragment>
+
+  <Headline
+    tagline="Solicitud de acceso"
+    title="Deja de perder pedidos entre chats de WhatsApp"
+    subtitle="Organiza tus órdenes, estados y ventas en un solo lugar. Estamos abriendo cupos por grupos para acompañar personalmente a cada negocio en su arranque."
+    classes={{ container: 'max-w-3xl', titleClass: 'text-3xl md:text-4xl text-[#2563EB]' }}
+  />
+
+  <div
+    class="max-w-2xl mx-auto rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900 shadow-[0_4px_30px_rgba(0,0,0,0.08)] p-6 sm:p-8"
+  >
+    <form id="form-solicitar-acceso" data-webhook={WEBHOOK_URL} novalidate class="relative">
+      <!-- Honeypot anti-spam: oculto para usuarios, atrapa bots -->
+      <div class="absolute -left-[9999px] top-0" aria-hidden="true">
+        <label for="website">No llenes este campo</label>
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-1.5">
+        <div class="sm:col-span-2">
+          <label for="business_name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
+            Nombre de tu negocio <span class="text-[#2563EB]">*</span>
+          </label>
+          <input
+            type="text"
+            id="business_name"
+            name="business_name"
+            required
+            placeholder="Ej. Hamburguesas El Parque"
+            autocomplete="organization"
+            class={inputClass}
+          />
+          <p class="mt-1.5 text-sm text-red-600 dark:text-red-400" data-error-for="business_name" hidden></p>
+        </div>
+
+        <div>
+          <label for="owner_name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
+            Tu nombre <span class="text-[#2563EB]">*</span>
+          </label>
+          <input
+            type="text"
+            id="owner_name"
+            name="owner_name"
+            required
+            placeholder="Ej. Carlos Rodríguez"
+            autocomplete="name"
+            class={inputClass}
+          />
+          <p class="mt-1.5 text-sm text-red-600 dark:text-red-400" data-error-for="owner_name" hidden></p>
+        </div>
+
+        <div>
+          <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
+            Correo electrónico <span class="text-[#2563EB]">*</span>
+          </label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            required
+            placeholder="negocio@correo.com"
+            autocomplete="email"
+            class={inputClass}
+          />
+          <p class="mt-1.5 text-sm text-red-600 dark:text-red-400" data-error-for="email" hidden></p>
+        </div>
+
+        <div>
+          <label for="phone" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
+            Teléfono / WhatsApp de contacto <span class="text-[#2563EB]">*</span>
+          </label>
+          <div class="relative">
+            <span
+              class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 pr-3 text-gray-500 dark:text-gray-400 border-r border-gray-200 dark:border-gray-700"
+              aria-hidden="true">+57</span
+            >
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              required
+              placeholder="300 123 4567"
+              autocomplete="tel-national"
+              inputmode="tel"
+              class={inputClass + ' pl-[4.75rem]'}
+            />
+          </div>
+          <p class="mt-1.5 text-sm text-red-600 dark:text-red-400" data-error-for="phone" hidden></p>
+        </div>
+
+        <div>
+          <label for="city" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
+            Ciudad o municipio <span class="text-[#2563EB]">*</span>
+          </label>
+          <input
+            type="text"
+            id="city"
+            name="city"
+            required
+            placeholder="Ej. Medellín, Bello, Envigado..."
+            autocomplete="address-level2"
+            class={inputClass}
+          />
+          <p class="mt-1.5 text-sm text-red-600 dark:text-red-400" data-error-for="city" hidden></p>
+        </div>
+
+        <div class="sm:col-span-2">
+          <label for="business_type" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
+            Tipo de negocio <span class="text-[#2563EB]">*</span>
+          </label>
+          <select id="business_type" name="business_type" required class={inputClass}>
+            <option value="" selected disabled>Selecciona una opción</option>
+            {businessTypes.map(({ value, label }) => <option value={value}>{label}</option>)}
+          </select>
+          <p class="mt-1.5 text-sm text-red-600 dark:text-red-400" data-error-for="business_type" hidden></p>
+        </div>
+
+        <div class="sm:col-span-2">
+          <label for="reference_link" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
+            Instagram, enlace o cómo manejas tus pedidos hoy
+          </label>
+          <input
+            type="text"
+            id="reference_link"
+            name="reference_link"
+            placeholder="Ej. @minegocio o 'Recibimos 25 pedidos al día por WhatsApp'"
+            class={inputClass}
+          />
+        </div>
+      </div>
+
+      <div
+        id="solicitud-error"
+        role="alert"
+        class="mt-5 rounded-lg border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/40 px-4 py-3 text-sm text-red-700 dark:text-red-300"
+        hidden
+      >
+        No pudimos enviar tu solicitud. Verifica tu conexión e inténtalo de nuevo.
+      </div>
+
+      <div class="mt-6 grid">
+        <button
+          type="submit"
+          id="btn-submit-solicitud"
+          class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#2563EB] px-6 py-3.5 text-base font-semibold text-white transition hover:bg-[#1D4ED8] focus:outline-none focus:ring-2 focus:ring-[#2563EB] focus:ring-offset-2 dark:focus:ring-offset-slate-900 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+        >
+          <span
+            data-btn-spinner
+            class="hidden h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white"
+            aria-hidden="true"></span>
+          <span data-btn-label>Solicitar cupo para mi negocio</span>
+        </button>
+      </div>
+
+      <p class="mt-3 text-center text-sm text-muted">Usaremos tus datos únicamente para contactarte sobre tu cupo.</p>
+    </form>
+
+    <div id="solicitud-success" role="status" class="hidden text-center py-6" hidden>
+      <span class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#10B981]/10 text-[#10B981]">
+        <Icon name="tabler:circle-check" class="h-8 w-8" />
+      </span>
+      <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">¡Solicitud recibida!</h3>
+      <p class="text-muted max-w-md mx-auto">
+        Gracias por tu interés en Pronto. Te contactaremos pronto para darte más detalles sobre tu cupo.
+      </p>
+    </div>
+  </div>
+</WidgetWrapper>
+
+<script>
+  function initSolicitudAcceso(): void {
+    const form = document.getElementById('form-solicitar-acceso');
+    if (!(form instanceof HTMLFormElement) || form.dataset.bound === 'true') return;
+    form.dataset.bound = 'true';
+
+    const webhook = (form.dataset.webhook ?? '').trim();
+    const submitBtn = document.getElementById('btn-submit-solicitud');
+    const errorBox = document.getElementById('solicitud-error');
+    const successBox = document.getElementById('solicitud-success');
+    if (!(submitBtn instanceof HTMLButtonElement)) return;
+
+    const btnLabel = submitBtn.querySelector('[data-btn-label]');
+    const btnSpinner = submitBtn.querySelector('[data-btn-spinner]');
+    const websiteInput = form.querySelector<HTMLInputElement>('input[name="website"]');
+
+    const fields = Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select')).filter(
+      (el) => el.name !== 'website'
+    );
+
+    const errorEl = (name: string): HTMLElement | null => form.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
+
+    const clearError = (el: HTMLInputElement | HTMLSelectElement): void => {
+      el.classList.remove('border-red-500');
+      el.removeAttribute('aria-invalid');
+      const msg = errorEl(el.name);
+      if (msg) {
+        msg.hidden = true;
+        msg.textContent = '';
+      }
+    };
+
+    const showError = (el: HTMLInputElement | HTMLSelectElement, text: string): void => {
+      el.classList.add('border-red-500');
+      el.setAttribute('aria-invalid', 'true');
+      const msg = errorEl(el.name);
+      if (msg) {
+        msg.textContent = text;
+        msg.hidden = false;
+      }
+    };
+
+    fields.forEach((el) => {
+      el.addEventListener('input', () => clearError(el));
+      el.addEventListener('change', () => clearError(el));
+    });
+
+    const setLoading = (loading: boolean): void => {
+      submitBtn.disabled = loading;
+      if (btnLabel) btnLabel.textContent = loading ? 'Enviando…' : 'Solicitar cupo para mi negocio';
+      btnSpinner?.classList.toggle('hidden', !loading);
+    };
+
+    form.addEventListener('submit', async (event: Event) => {
+      event.preventDefault();
+      if (errorBox) errorBox.hidden = true;
+
+      // Honeypot: si un bot llena el campo oculto, simular éxito sin enviar
+      if (websiteInput && websiteInput.value.trim() !== '') {
+        if (form) form.hidden = true;
+        if (successBox) {
+          successBox.hidden = false;
+          successBox.classList.remove('hidden');
+        }
+        return;
+      }
+
+      let valid = true;
+      fields.forEach((el) => {
+        clearError(el);
+        if (!el.checkValidity()) {
+          valid = false;
+          const text =
+            el instanceof HTMLInputElement && el.type === 'email' && el.validity.typeMismatch
+              ? 'Ingresa un correo válido.'
+              : 'Este campo es obligatorio.';
+          showError(el, text);
+        }
+      });
+      if (!valid) {
+        form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+        return;
+      }
+
+      if (!webhook || webhook.startsWith('PEGA_AQUI')) {
+        if (errorBox) {
+          errorBox.textContent = 'El formulario aún no está configurado. Contacta al equipo de Pronto.';
+          errorBox.hidden = false;
+        }
+        return;
+      }
+
+      const phoneInput = form.querySelector<HTMLInputElement>('input[name="phone"]');
+      const rawPhone = (phoneInput?.value ?? '').replace(/\D/g, '');
+      const phoneFull = rawPhone.startsWith('57') && rawPhone.length >= 12 ? `+${rawPhone}` : `+57${rawPhone}`;
+
+      const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+      const payload = {
+        business_name: data.business_name ?? '',
+        owner_name: data.owner_name ?? '',
+        email: data.email ?? '',
+        phone: phoneFull,
+        city: data.city ?? '',
+        business_type: data.business_type ?? '',
+        reference_link: data.reference_link ?? '',
+        honeypot: websiteInput?.value ?? '',
+        submitted_at: new Date().toISOString(),
+        source: 'landing-pronto',
+        page_url: window.location.href,
+      };
+
+      setLoading(true);
+      try {
+        const response = await fetch(webhook, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (!response.ok) throw new Error(`Webhook responded ${response.status}`);
+
+        const result = (await response.json().catch(() => null)) as Record<string, unknown> | null;
+        const isSuccess =
+          result != null && (result.isSucess === 'true' || result.isSucess === true || result.isSuccess === true);
+
+        if (!isSuccess) throw new Error('Webhook responded isSucess=false');
+
+        form.hidden = true;
+        if (successBox) {
+          successBox.hidden = false;
+          successBox.classList.remove('hidden');
+        }
+        successBox?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch {
+        if (errorBox) {
+          errorBox.textContent = 'No pudimos enviar tu solicitud. Verifica tu conexión e inténtalo de nuevo.';
+          errorBox.hidden = false;
+        }
+      } finally {
+        setLoading(false);
+      }
+    });
+  }
+
+  initSolicitudAcceso();
+  document.addEventListener('astro:after-swap', initSolicitudAcceso);
+</script>

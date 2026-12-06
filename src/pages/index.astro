@@ -10,6 +10,7 @@ import Content from '~/components/widgets/Content.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import Stats from '~/components/widgets/Stats.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
+import RequestAccess from '~/components/widgets/RequestAccess.astro';
 
 const metadata = {
   title: 'Pronto — Catálogo digital y gestión de pedidos para tu negocio',
@@ -24,9 +25,9 @@ const metadata = {
     actions={[
       {
         variant: 'primary',
-        text: 'Como vender',
-        href: '#features',
-        icon: 'tabler:smart-home',
+        text: 'Solicitar cupo para mi negocio',
+        href: '#solicitar-acceso',
+        icon: 'tabler:ticket',
       },
       { text: 'Ver cómo funciona', href: '#features' },
     ]}
@@ -366,7 +367,7 @@ const metadata = {
       {
         variant: 'primary',
         text: 'Crear mi catálogo gratis',
-        href: '#features',
+        href: '#solicitar-acceso',
         icon: 'tabler:smart-home',
       },
     ]}
@@ -380,4 +381,8 @@ const metadata = {
       con IA.
     </Fragment>
   </CallToAction>
+
+  <!-- RequestAccess Widget ******** -->
+
+  <RequestAccess />
 </Layout>
