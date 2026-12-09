@@ -3,7 +3,7 @@ import { getPermalink } from './utils/permalinks';
 export const headerData = {
   links: [
     {
-      text: 'Plantillas',
+      text: 'Explora',
       links: [
         {
           text: 'SaaS',
@@ -13,15 +13,6 @@ export const headerData = {
           text: 'App móvil',
           href: getPermalink('/homes/mobile-app'),
         },
-        {
-          text: 'Personal',
-          href: getPermalink('/homes/personal'),
-        },
-      ],
-    },
-    {
-      text: 'Páginas',
-      links: [
         {
           text: 'Características',
           href: getPermalink('/#features'),

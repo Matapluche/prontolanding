@@ -6,13 +6,11 @@ import Hero2 from '~/components/widgets/Hero2.astro';
 import Features from '~/components/widgets/Features.astro';
 import Steps2 from '~/components/widgets/Steps2.astro';
 import Content from '~/components/widgets/Content.astro';
-import Pricing from '~/components/widgets/Pricing.astro';
 
 import { headerData } from '~/navigation';
-import FAQs from '~/components/widgets/FAQs.astro';
 
 const metadata = {
-  title: 'Página de inicio SaaS — Pronto',
+  title: 'Pronto SaaS — Menú digital con IA y pedidos por WhatsApp',
 };
 ---
 
@@ -39,7 +37,7 @@ const metadata = {
   <!-- Hero2 Widget ******************* -->
 
   <Hero2
-    tagline="Demo SaaS Web"
+    tagline="Pronto SaaS — Qué hacemos"
     actions={[
       { variant: 'primary', target: '_blank', text: 'Empezar ahora', href: '#' },
       { text: 'Saber más', href: '#features' },
@@ -50,17 +48,17 @@ const metadata = {
     }}
   >
     <Fragment slot="title">
-      Simplifica el diseño web: <br /> tu compañero definitivo para <span class="text-accent dark:text-white">SaaS</span
-      >
+      Crea tu menú digital en 5 minutos con <span class="text-accent dark:text-white">IA</span> y recibe pedidos por
+      <span class="text-accent dark:text-white"> WhatsApp</span>
     </Fragment>
 
     <Fragment slot="subtitle">
       <span class="hidden sm:inline">
-        Potencia tu proceso de creación de sitios web con las soluciones SaaS de <span class="font-semibold"
-          >Pronto</span
-        >.
+        En <span class="font-semibold">Pronto SaaS</span> transformamos la manera en que tu negocio vende: tus clientes piden
+        desde un catálogo virtual y siguen su pedido en tiempo real.
       </span>
-      Combina perfectamente el poder de Astro y Tailwind CSS para crear sitios web que resuenen con tu marca y audiencia.
+      Sin apps complicadas ni comisiones por transacción: solo un menú inteligente, pedidos ordenados y más ventas para tu
+      restaurante, cafetería o negocio local.
     </Fragment>
   </Hero2>
 
@@ -68,41 +66,41 @@ const metadata = {
 
   <Features
     id="features"
-    title="¿Por qué elegir Pronto?"
-    subtitle="Cada una de las siguientes características mejora la propuesta de valor de Pronto."
+    title="¿Qué hacemos en Pronto SaaS?"
+    subtitle="Un SaaS hecho para que tu negocio venda más con menos fricción: del catálogo al pedido en pocos minutos."
     columns={2}
     items={[
       {
-        title: 'Integración de Astro y Tailwind CSS',
+        title: 'Menú digital creado con IA',
         description:
-          'Ofrece una combinación poderosa que mejora tanto el proceso de desarrollo como la experiencia del usuario final. Permite construir sitios web dinámicos y visualmente impresionantes con un rendimiento optimizado.',
-        icon: 'tabler:layers-union',
+          'Sube tu carta o escríbela y nuestra inteligencia artificial la convierte en un menú digital atractivo en menos de 5 minutos, con precios, fotos y descripciones listas para compartir.',
+        icon: 'tabler:sparkles',
       },
       {
-        title: 'Diseño versátil para startups, pequeños negocios y más',
-        description: `Personaliza fácilmente Pronto para armonizar con la identidad y marca única de tu emprendimiento. El diseño versátil de Pronto se adapta para satisfacer tus necesidades.`,
-        icon: 'tabler:artboard',
+        title: 'Pedidos directos por WhatsApp',
+        description: `Tus clientes eligen del catálogo y envían su pedido directo a tu WhatsApp. Sin apps extra, sin llamadas perdidas y sin confusiones: el pedido llega completo y ordenado.`,
+        icon: 'tabler:brand-whatsapp',
       },
       {
-        title: 'Personalización sencilla para portafolios y sitios de marketing',
+        title: 'Catálogo virtual siempre actualizado',
         description:
-          'Con una personalización intuitiva, muestra fácilmente piezas de portafolios, estudios de casos, puntos destacados de proyectos y contenido relevante. Ideal para profesionales creativos y negocios que buscan destacar su experiencia.',
-        icon: 'tabler:writing',
+          'Agrega, oculta o cambia productos y precios al instante. Tu menú se mantiene actualizado en cualquier dispositivo, para que tus clientes siempre vean lo que hoy tienes disponible.',
+        icon: 'tabler:book',
       },
       {
-        title: 'Landing pages optimizadas y blogs atractivos',
-        description: `Las landing pages están diseñadas estratégicamente para captar la atención de los visitantes y generar acciones específicas. Además, la función de creación de blogs permite compartir conocimientos y conectar con la audiencia.`,
-        icon: 'tabler:podium',
+        title: 'Seguimiento de pedidos en tiempo real',
+        description: `Visualiza cada pedido desde que llega hasta que se entrega. Tu equipo trabaja con claridad y tus clientes saben en todo momento el estado de su orden.`,
+        icon: 'tabler:clock-hour-4',
       },
       {
-        title: 'Tempos de carga rápidos y código listo para producción',
-        description: `El uso de Astro asegura cargas rápidas y renderizado fluido, mejorando la navegación. El código sigue las mejores prácticas, mejorando la experiencia del usuario, el SEO y reduciendo las tasas de rebote.`,
-        icon: 'tabler:rocket',
+        title: 'Sin instalaciones y sin comisiones',
+        description: `Todo funciona desde el navegador, en celular, tablet o computadora. Sin instalar aplicaciones ni pagar comisiones por cada venta: tú conservas el 100% de tus ingresos.`,
+        icon: 'tabler:device-mobile',
       },
       {
-        title: 'Estructura optimizada para SEO para mayor visibilidad',
-        description: `Follows SEO best practices with clean code, semantic HTML markup, and fast loading, enhancing search engine rankings. Pronto's SEO structure ensures visibility to potential customers and clients.`,
-        icon: 'tabler:eyeglass',
+        title: 'Diseño que refleja tu marca',
+        description: `Personaliza colores, logo y estilo para que tu menú digital luzca como tu negocio. Una experiencia coherente con tu marca que genera confianza y antojo a tus clientes.`,
+        icon: 'tabler:palette',
       },
     ]}
   />
@@ -110,18 +108,18 @@ const metadata = {
   <!-- Content Widget **************** -->
 
   <Content
-    title="Use cases"
-    subtitle="Discover how Pronto's versatile template serves as the ideal solution for various use cases, providing tailored solutions to drive success."
+    title="Para quién es Pronto SaaS"
+    subtitle="Diseñamos Pronto para negocios de comida y comercio local que quieren vender más sin complicarse con tecnología."
     isReversed
     items={[
       {
-        title: 'Description:',
+        title: '¿Qué hacemos?',
         description:
-          'Are you a startup with big dreams? Pronto propels your success. Our template forges a seamless online presence, attracting investors and customers from day one. Astro and Tailwind CSS ensure striking, responsive sites, leaving lasting impressions. Countless startups leverage Pronto to kickstart their journey and resonate with audiences.',
+          'Convertimos la carta de tu negocio en un menú digital inteligente. Tus clientes lo abren desde un enlace, eligen sus productos y su pedido llega directo a tu WhatsApp, listo para preparar.',
       },
       {
-        title: 'Benefits:',
-        description: `Allow startups to quickly create professional websites without investing extensive time and resources. <br /> Make a memorable first impression with visually appealing design elements that highlight your startup's unique value proposition. <br /> Ensures your website looks stunning and works well on all devices. <br /> Engage potential investors and customers with engaging content, clear messaging, and intuitive navigation.`,
+        title: 'Beneficios:',
+        description: `Lanza tu menú digital el mismo día en que te registras. <br /> Atiende más pedidos sin llamadas ni papelitos, todo llega ordenado al WhatsApp. <br /> Muestra tus platillos con fotos y precios siempre actualizados. <br /> Reduce errores de pedido y mejora la experiencia de tus clientes.`,
       },
     ]}
     image={{
@@ -131,7 +129,7 @@ const metadata = {
   >
     <Fragment slot="content">
       <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">
-        Startup success stories: <br /><span class="text-2xl">Launching with Pronto</span>
+        Pronto SaaS en acción: <br /><span class="text-2xl">Del catálogo al pedido en minutos</span>
       </h3>
     </Fragment>
 
@@ -146,12 +144,12 @@ const metadata = {
     isAfterContent={true}
     items={[
       {
-        title: 'Description:',
-        description: `For SaaS businesses, user experience is key. Pronto enhances showcasing SaaS solutions intuitively. The template's Astro and Tailwind CSS integration guarantees user-friendly experience, mirroring your software's efficiency. Customize pages to communicate SaaS value and solutions for your audience.`,
+        title: '¿Cómo funciona?',
+        description: `Creas tu cuenta, dejas que la IA genere tu menú a partir de tu carta y lo compartes por WhatsApp, redes o QR. Cuando un cliente pide, la orden llega a tu celular en tiempo real, con productos, cantidades y datos de entrega.`,
       },
       {
-        title: 'Benefits:',
-        description: `Ensuring a cohesive and user-centric design for your SaaS website. <br /> Effectively communicate complex SaaS features through visual aids, animations, and interactive elements. <br /> Prioritize user needs and pain points through well-structured layouts and clear navigation. <br /> Encourage visitors to take action with strategically placed CTAs. <br /> Ensures your SaaS website works seamlessly across all devices.`,
+        title: 'Qué obtienes:',
+        description: `Un catálogo virtual siempre disponible para tus clientes. <br /> Pedidos estructurados que eliminan los malentendidos. <br /> Visibilidad total del estado de cada orden. <br /> Más tiempo para dedicarte a lo importante: cocinar y atender.`,
       },
     ]}
     image={{
@@ -161,7 +159,7 @@ const metadata = {
   >
     <Fragment slot="content">
       <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">
-        SaaS showcase: <br /><span class="text-2xl">Streamlining user experience</span>
+        Cómo funciona: <br /><span class="text-2xl">Simple para ti, fácil para tus clientes</span>
       </h3>
     </Fragment>
 
@@ -177,12 +175,12 @@ const metadata = {
     isAfterContent={true}
     items={[
       {
-        title: 'Description:',
-        description: `Your portfolio is your masterpiece, and Pronto is your canvas. Whether you're a designer, photographer, artist, or any other creative professional, Pronto empowers you to showcase your work with elegance and sophistication. Tailored to highlight your creative projects, Pronto's templates offer a visually immersive experience that lets your portfolio shine.`,
+        title: 'Para restaurantes y cafeterías:',
+        description: `Presenta tu carta completa con fotos, opciones y complementos. Tus comensales piden desde su mesa o desde casa, y tú recepciones las órdenes ordenadas por WhatsApp sin perder ningún detalle.`,
       },
       {
-        title: 'Benefits:',
-        description: `Serve as a captivating backdrop to showcase your creative work, capturing attention and leaving a lasting impression. <br /> Tailor your portfolio to reflect your unique style and artistic vision. <br /> Prioritizes visuals, allowing you to present your work in high-resolution detail that draws viewers into your creations. <br /> Enables seamless navigation for effortless portfolio exploration.`,
+        title: 'Resultado:',
+        description: `Menos llamadas perdidas y pedidos más precisos. <br /> Atención más ágil durante horas pico. <br /> Una presencia digital profesional sin contratar programadores. <br /> Clientes que regresan porque pedir contigo es fácil.`,
       },
     ]}
     image={{
@@ -192,7 +190,7 @@ const metadata = {
   >
     <Fragment slot="content">
       <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">
-        Creative portfolios: <br /><span class="text-2xl">Highlighting your work</span>
+        Para tu restaurante: <br /><span class="text-2xl">Más pedidos, menos caos</span>
       </h3>
     </Fragment>
 
@@ -206,12 +204,12 @@ const metadata = {
   <Content
     items={[
       {
-        title: 'Description:',
-        description: `For small businesses, a well-crafted website can be a game-changer. Pronto empowers small businesses to not only establish a credible online presence but also convert visitors into loyal customers. The template's thoughtful design and optimization features ensure that your website doesn't just attract attention but also guides visitors through a seamless journey, ultimately leading to conversions.`,
+        title: 'Para negocios locales:',
+        description: `Tendas, panaderías, tiendas de barrio y cualquier negocio con productos pueden tener un catálogo virtual en línea. Tus clientes exploran, eligen y compran desde el celular, sin necesidad de instalar nada.`,
       },
       {
-        title: 'Benefits:',
-        description: `Present your small business with a professional and polished website that instills confidence and trust among visitors. <br /> Strategically placed CTAs, user-friendly forms, and optimized layouts work together to drive user engagement and conversions. <br /> Ensure a smooth browsing experience, reducing bounce rates and encouraging interaction.`,
+        title: 'Beneficios:',
+        description: `Vende las 24 horas aunque tu local esté cerrado. <br /> Llega a más clientes compartiendo tu enlace en WhatsApp y redes. <br /> Actualiza precios y disponibilidad al instante. <br /> Empieza gratis y crece a tu propio ritmo.`,
       },
     ]}
     image={{
@@ -221,7 +219,7 @@ const metadata = {
   >
     <Fragment slot="content">
       <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">
-        Small business growth: <br /><span class="text-2xl">Converting visitors into customers</span>
+        Para tu negocio local: <br /><span class="text-2xl">Digitaliza tu escaparate</span>
       </h3>
     </Fragment>
 
@@ -229,83 +227,6 @@ const metadata = {
       <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
     </Fragment>
   </Content>
-
-  <!-- Pricing Widget ******************* -->
-
-  <Pricing
-    title="Flexible pricing plans"
-    prices={[
-      {
-        title: 'free',
-        subtitle: 'Access to core features and a wide range of templates',
-        price: '0',
-        period: '/ month',
-        callToAction: {
-          target: '_blank',
-          text: 'Get Started for Free',
-          href: '#',
-        },
-      },
-      {
-        title: 'pro',
-        subtitle: 'Premium templates and advanced customization',
-        price: 15,
-        period: '/ Month',
-        callToAction: {
-          target: '_blank',
-          text: 'Upgrade to Pro',
-          href: '#',
-        },
-        hasRibbon: true,
-        ribbonTitle: 'popular',
-      },
-      {
-        title: 'Enterprise',
-        subtitle: 'Tailored solutions for large-scale projects',
-        price: 45,
-        period: '/ Month',
-        callToAction: {
-          target: '_blank',
-          text: 'Unlock Enterprise Features',
-          href: '#',
-        },
-      },
-    ]}
-  />
-
-  <!-- FAQs Widget ******************* -->
-
-  <FAQs
-    title="Frequently Asked Questions"
-    items={[
-      {
-        title: 'Is Pronto compatible with the latest versions of Astro and Tailwind CSS?',
-        description:
-          'Yes, Pronto is designed to be compatible with the latest versions of both Astro and Tailwind CSS. This ensures that you can harness the full capabilities of these technologies while benefiting from the features offered by Pronto.',
-        icon: 'tabler:chevrons-right',
-      },
-      {
-        title: 'Can I use Pronto for both personal and commercial projects?',
-        description: `Certainly! Pronto is versatile and can be used for a wide range of projects, including both personal and commercial endeavors. Whether you're building a professional portfolio, launching a startup, or creating a marketing website, Pronto has you covered.`,
-        icon: 'tabler:chevrons-right',
-      },
-      {
-        title: 'What level of coding knowledge is required to use Pronto?',
-        description:
-          'While some familiarity with HTML, CSS, and web development concepts is helpful, the user-friendly interface and customization options allow those with limited coding experience to create impressive websites. For more advanced users, Pronto offers extensive customization capabilities.',
-        icon: 'tabler:chevrons-right',
-      },
-      {
-        title: 'Is customer support available for Pronto users seeking guidance?',
-        description: `Absolutely, our dedicated customer support team is here to assist you with any questions or challenges you may encounter. Feel free to reach out to us through our support channels, and we'll be happy to provide the help you need.`,
-        icon: 'tabler:chevrons-right',
-      },
-    ]}
-  >
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
-    </Fragment>
-  </FAQs>
 
   <!-- Steps2 Widget ****************** -->
 
