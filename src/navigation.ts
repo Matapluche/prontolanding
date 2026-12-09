@@ -3,18 +3,14 @@ import { getPermalink } from './utils/permalinks';
 export const headerData = {
   links: [
     {
-      text: 'Homes',
+      text: 'Plantillas',
       links: [
         {
           text: 'SaaS',
           href: getPermalink('/homes/saas'),
         },
         {
-          text: 'Startup',
-          href: getPermalink('/homes/startup'),
-        },
-        {
-          text: 'Mobile App',
+          text: 'App móvil',
           href: getPermalink('/homes/mobile-app'),
         },
         {
@@ -24,91 +20,91 @@ export const headerData = {
       ],
     },
     {
-      text: 'Pages',
+      text: 'Páginas',
       links: [
         {
-          text: 'Features (Anchor Link)',
+          text: 'Características',
           href: getPermalink('/#features'),
         },
         {
-          text: 'Services',
+          text: 'Servicios',
           href: getPermalink('/services'),
         },
         {
-          text: 'Pricing',
+          text: 'Precios',
           href: getPermalink('/pricing'),
         },
         {
-          text: 'About us',
+          text: 'Sobre nosotros',
           href: getPermalink('/about'),
         },
         {
-          text: 'Contact',
+          text: 'Contacto',
           href: getPermalink('/contact'),
         },
         {
-          text: 'Terms',
+          text: 'Términos',
           href: getPermalink('/terms'),
         },
         {
-          text: 'Privacy policy',
+          text: 'Política de privacidad',
           href: getPermalink('/privacy'),
         },
       ],
     },
   ],
-  actions: [{ text: 'Comenzar', href: '' }],
+  actions: [{ text: 'Solicitar cupo', href: '#solicitar-acceso' }],
 };
 
 export const footerData = {
   links: [
     {
-      title: 'Product',
+      title: 'Producto',
       links: [
-        { text: 'Features', href: '#' },
-        { text: 'Security', href: '#' },
-        { text: 'Team', href: '#' },
-        { text: 'Enterprise', href: '#' },
-        { text: 'Customer stories', href: '#' },
-        { text: 'Pricing', href: '#' },
-        { text: 'Resources', href: '#' },
+        { text: 'Características', href: '#' },
+        { text: 'Seguridad', href: '#' },
+        { text: 'Equipo', href: '#' },
+        { text: 'Empresas', href: '#' },
+        { text: 'Casos de éxito', href: '#' },
+        { text: 'Precios', href: getPermalink('/pricing') },
+        { text: 'Recursos', href: '#' },
       ],
     },
     {
-      title: 'Platform',
+      title: 'Plataforma',
       links: [
-        { text: 'Developer API', href: '#' },
-        { text: 'Partners', href: '#' },
+        { text: 'API para desarrolladores', href: '#' },
+        { text: 'Socios', href: '#' },
         { text: 'Atom', href: '#' },
         { text: 'Electron', href: '#' },
-        { text: 'Desktop App', href: '#' },
+        { text: 'Aplicación de escritorio', href: '#' },
       ],
     },
     {
-      title: 'Support',
+      title: 'Soporte',
       links: [
-        { text: 'Docs', href: '#' },
-        { text: 'Community Forum', href: '#' },
-        { text: 'Professional Services', href: '#' },
-        { text: 'Skills', href: '#' },
-        { text: 'Status', href: '#' },
+        { text: 'Documentación', href: '#' },
+        { text: 'Foro de la comunidad', href: '#' },
+        { text: 'Servicios profesionales', href: '#' },
+        { text: 'Habilidades', href: '#' },
+        { text: 'Estado del servicio', href: '#' },
       ],
     },
     {
-      title: 'Company',
+      title: 'Compañía',
       links: [
-        { text: 'About', href: '#' },
-        { text: 'Careers', href: '#' },
-        { text: 'Press', href: '#' },
-        { text: 'Inclusion', href: '#' },
-        { text: 'Social Impact', href: '#' },
-        { text: 'Shop', href: '#' },
+        { text: 'Sobre nosotros', href: getPermalink('/about') },
+        { text: 'Empleos', href: '#' },
+        { text: 'Prensa', href: '#' },
+        { text: 'Inclusión', href: '#' },
+        { text: 'Impacto social', href: '#' },
+        { text: 'Tienda', href: '#' },
       ],
     },
   ],
   secondaryLinks: [
-    { text: 'Terms', href: getPermalink('/terms') },
-    { text: 'Privacy Policy', href: getPermalink('/privacy') },
+    { text: 'Términos', href: getPermalink('/terms') },
+    { text: 'Política de privacidad', href: getPermalink('/privacy') },
     { text: 'Solicitar cupo para mi negocio', href: getPermalink('/#solicitar-acceso') },
   ],
   socialLinks: [
@@ -118,6 +114,6 @@ export const footerData = {
     { ariaLabel: 'Github', icon: 'tabler:brand-github', href: 'https://github.com/arthelokyo' },
   ],
   footNote: `
-    All rights reserved.
+    Todos los derechos reservados.
   `,
 };
