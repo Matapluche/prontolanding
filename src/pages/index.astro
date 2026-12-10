@@ -9,6 +9,7 @@ import Steps from '~/components/widgets/Steps.astro';
 import Content from '~/components/widgets/Content.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import Stats from '~/components/widgets/Stats.astro';
+import Testimonials from '~/components/widgets/Testimonials.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import RequestAccess from '~/components/widgets/RequestAccess.astro';
 
@@ -214,6 +215,47 @@ const metadata = {
     </Fragment>
   </Content>
 
+  <!-- Content Widget **************** -->
+
+  <Content
+    isReversed
+    tagline="Para quién es"
+    title="Pronto está pensado para tu negocio"
+    subtitle="Diseñamos Pronto para negocios de comida y comercio local que quieren vender más sin complicarse con tecnología."
+    items={[
+      {
+        title: 'Restaurantes y cafeterías:',
+        description: `Presenta tu carta completa con fotos, opciones y complementos. Tus comensales piden desde su mesa o desde casa, y tú recibes las órdenes ordenadas por WhatsApp sin perder ningún detalle.`,
+      },
+      {
+        title: 'Comida rápida y delivery:',
+        description: `Recibe pedidos organizados incluso en horas pico. El cliente elige recoger en tienda o pedir a domicilio, y tu repartidor sale con la ruta lista en el mapa.`,
+      },
+      {
+        title: 'Tiendas y negocios locales:',
+        description: `Tendas, panaderías, tiendas de barrio y cualquier negocio con productos pueden tener un catálogo virtual en línea. Tus clientes exploran, eligen y compran desde el celular, sin necesidad de instalar nada.`,
+      },
+      {
+        title: 'Beneficios:',
+        description: `Vende las 24 horas aunque tu local esté cerrado. <br /> Llega a más clientes compartiendo tu enlace en WhatsApp y redes. <br /> Actualiza precios y disponibilidad al instante. <br /> Empieza gratis y crece a tu propio ritmo.`,
+      },
+    ]}
+    image={{
+      src: 'https://images.unsplash.com/photo-1514621166532-aa7eb1a3a2f4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80',
+      alt: 'Negocio local con Pronto',
+    }}
+  >
+    <Fragment slot="content">
+      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">
+        Para tu negocio: <br /><span class="text-2xl">Digitaliza tu escaparate y vende más</span>
+      </h3>
+    </Fragment>
+
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
+    </Fragment>
+  </Content>
+
   <!-- Steps Widget ****************** -->
 
   <Steps
@@ -345,6 +387,41 @@ const metadata = {
         title: '¿Cómo se validan los pedidos?',
         description:
           'Cada pedido se confirma mediante un código SMS que enviamos al cliente. Esto asegura que el pedido es real y evita fraudes o pedidos falsos. Solo recibes pedidos validados.',
+      },
+    ]}
+  />
+
+  <!-- Testimonials Widget *********** -->
+
+  <Testimonials
+    title="Lo que dicen nuestros clientes"
+    testimonials={[
+      {
+        testimonial: `Pronto ha transformado completamente cómo recibimos pedidos. Nuestra clientela ya no tiene que llamarnos para hacer pedidos, simplemente abren el link y eligen lo que quieren. Ha aumentado nuestras ventas un 40%`,
+        name: 'Carlos Ramírez',
+        job: 'Propietario de Pizzería La Delicia',
+        image: {
+          src: 'https://images.unsplash.com/photo-1618835962148-cf177563c6c0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=930&q=80',
+          alt: 'Carlos Ramírez Image',
+        },
+      },
+      {
+        testimonial: `La plataforma es súper fácil de usar y mis clientes adoran que pueden ver el menú completo y hacer pedidos desde su celular. El tracking en tiempo real ha reducido significativamente las llamadas preguntando por sus pedidos.`,
+        name: 'Ana Méndez',
+        job: 'Propietaria de Heladería Dulce Sol',
+        image: {
+          src: 'https://images.unsplash.com/photo-1561406636-b80293969660?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80',
+          alt: 'Ana Méndez Image',
+        },
+      },
+      {
+        testimonial: `He recomendado Pronto a todos mis conocidos que tienen negocios de comida. La IA que crea el catálogo a partir de una foto de la carta es genial. Ahorré horas de trabajo escribiendo descripciones.`,
+        name: 'Luis Fernández',
+        job: 'Propietario de Restaurante Sabores',
+        image: {
+          src: 'https://images.unsplash.com/photo-1545167622-3a6ac756afa4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=824&q=80',
+          alt: 'Luis Fernández Image',
+        },
       },
     ]}
   />

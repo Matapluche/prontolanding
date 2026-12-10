@@ -6,20 +6,12 @@ export const headerData = {
       text: 'Explora',
       links: [
         {
-          text: 'SaaS',
-          href: getPermalink('/homes/saas'),
-        },
-        {
-          text: 'App móvil',
-          href: getPermalink('/homes/mobile-app'),
-        },
-        {
           text: 'Características',
           href: getPermalink('/#features'),
         },
         {
-          text: 'Servicios',
-          href: getPermalink('/services'),
+          text: 'App',
+          href: getPermalink('/app'),
         },
         {
           text: 'Precios',
@@ -32,14 +24,6 @@ export const headerData = {
         {
           text: 'Contacto',
           href: getPermalink('/contact'),
-        },
-        {
-          text: 'Términos',
-          href: getPermalink('/terms'),
-        },
-        {
-          text: 'Política de privacidad',
-          href: getPermalink('/privacy'),
         },
       ],
     },
