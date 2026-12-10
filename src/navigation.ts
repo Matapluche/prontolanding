@@ -14,7 +14,7 @@ export const headerData = {
           href: getPermalink('/app'),
         },
         {
-          text: 'Precios',
+          text: 'Acceso',
           href: getPermalink('/pricing'),
         },
         {
@@ -41,7 +41,7 @@ export const footerData = {
         { text: 'Equipo', href: '#' },
         { text: 'Empresas', href: '#' },
         { text: 'Casos de éxito', href: '#' },
-        { text: 'Precios', href: getPermalink('/pricing') },
+        { text: 'Acceso', href: getPermalink('/pricing') },
         { text: 'Recursos', href: '#' },
       ],
     },
