@@ -8,9 +8,6 @@ import Features2 from '~/components/widgets/Features2.astro';
 import Steps from '~/components/widgets/Steps.astro';
 import Content from '~/components/widgets/Content.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
-import Stats from '~/components/widgets/Stats.astro';
-import Testimonials from '~/components/widgets/Testimonials.astro';
-import CallToAction from '~/components/widgets/CallToAction.astro';
 import RequestAccess from '~/components/widgets/RequestAccess.astro';
 
 const metadata = {
@@ -393,76 +390,13 @@ const metadata = {
         description:
           'Durante esta etapa de apertura por grupos estamos ofreciendo acceso preferencial a los primeros negocios seleccionados. Solicita tu cupo y te contamos las condiciones según el tamaño de tu operación.',
       },
-    ]}
-  />
-
-  <!-- Testimonials Widget *********** -->
-
-  <Testimonials
-    title="Lo que dicen nuestros clientes"
-    testimonials={[
       {
-        testimonial: `Pronto ha transformado completamente cómo recibimos pedidos. Nuestra clientela ya no tiene que llamarnos para hacer pedidos, simplemente abren el link y eligen lo que quieren. Ha aumentado nuestras ventas un 40%`,
-        name: 'Carlos Ramírez',
-        job: 'Propietario de Pizzería La Delicia',
-        image: {
-          src: 'https://images.unsplash.com/photo-1618835962148-cf177563c6c0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=930&q=80',
-          alt: 'Carlos Ramírez Image',
-        },
-      },
-      {
-        testimonial: `La plataforma es súper fácil de usar y mis clientes adoran que pueden ver el menú completo y hacer pedidos desde su celular. El tracking en tiempo real ha reducido significativamente las llamadas preguntando por sus pedidos.`,
-        name: 'Ana Méndez',
-        job: 'Propietaria de Heladería Dulce Sol',
-        image: {
-          src: 'https://images.unsplash.com/photo-1561406636-b80293969660?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80',
-          alt: 'Ana Méndez Image',
-        },
-      },
-      {
-        testimonial: `He recomendado Pronto a todos mis conocidos que tienen negocios de comida. La IA que crea el catálogo a partir de una foto de la carta es genial. Ahorré horas de trabajo escribiendo descripciones.`,
-        name: 'Luis Fernández',
-        job: 'Propietario de Restaurante Sabores',
-        image: {
-          src: 'https://images.unsplash.com/photo-1545167622-3a6ac756afa4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=824&q=80',
-          alt: 'Luis Fernández Image',
-        },
+        title: '¿Cómo funciona el soporte técnico?',
+        description:
+          'Durante la etapa piloto ofrecemos acompañamiento directo para ayudarte a arrancar y resolver dudas operativas. Atendemos consultas por nuestros canales oficiales en horario laboral y con seguimiento cercano en la puesta en marcha, sin prometer disponibilidad las 24 horas.',
       },
     ]}
   />
-
-  <!-- Stats Widget ****************** -->
-
-  <Stats
-    stats={[
-      { title: 'Pedidos gestionados', amount: '12.5K' },
-      { title: 'Negocios activos', amount: '500+' },
-      { title: 'Productos catalogados', amount: '15K+' },
-      { title: 'WhatsApp enviados', amount: '8K+' },
-    ]}
-  />
-
-  <!-- CallToAction Widget *********** -->
-
-  <CallToAction
-    actions={[
-      {
-        variant: 'primary',
-        text: 'Crear mi catálogo gratis',
-        href: '#solicitar-acceso',
-        icon: 'tabler:smart-home',
-      },
-    ]}
-  >
-    <Fragment slot="title">
-      Pronto&nbsp;+&nbsp;<br class="block sm:hidden" /><span class="sm:whitespace-nowrap">WhatsApp</span>
-    </Fragment>
-
-    <Fragment slot="subtitle">
-      Empieza hoy a recibir pedidos por WhatsApp. <br class="hidden md:inline" />Crea tu catálogo digital en 5 minutos
-      con IA.
-    </Fragment>
-  </CallToAction>
 
   <!-- RequestAccess Widget ******** -->
 

@@ -1,15 +1,11 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 
-import Header from '~/components/widgets/Header.astro';
-
 import Hero2 from '~/components/widgets/Hero2.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import Features3 from '~/components/widgets/Features3.astro';
 import Content from '~/components/widgets/Content.astro';
-import Testimonials from '~/components/widgets/Testimonials.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
-import Stats from '~/components/widgets/Stats.astro';
 
 import Button from '~/components/ui/Button.astro';
 import Image from '~/components/common/Image.astro';
@@ -27,25 +23,6 @@ const metadata = {
 ---
 
 <Layout metadata={metadata}>
-  <Fragment slot="header">
-    <Header
-      position="left"
-      links={[
-        { text: 'Características', href: '#features' },
-        { text: 'Cómo funciona', href: '#how' },
-        { text: 'FAQ', href: '#faq' },
-      ]}
-      actions={[
-        {
-          text: 'Descargar',
-          href: '#download',
-        },
-      ]}
-      isSticky
-      showToggleTheme
-    />
-  </Fragment>
-
   <!-- Hero2 Widget ******************* -->
 
   <Hero2
@@ -191,59 +168,6 @@ const metadata = {
       <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">Más ventajas</h3>
     </Fragment>
   </Content>
-
-  <!-- Stats Widget ****************** -->
-
-  <Stats
-    title="Pronto en números"
-    stats={[
-      { title: 'Pedidos gestionados', amount: '12.5K' },
-      { title: 'Negocios activos', amount: '500+' },
-      { title: 'Productos catalogados', amount: '15K+' },
-    ]}
-  />
-
-  <!-- Testimonials Widget *********** -->
-
-  <Testimonials
-    title="Lo que dicen nuestros usuarios"
-    testimonials={[
-      {
-        testimonial: `Pronto me cambió la forma de vender. Mis clientes piden por WhatsApp y yo gestiono todo desde la app. El tracking en tiempo real es un game changer para mi negocio de comida.`,
-        name: 'María García',
-        job: 'Dueña de restaurante',
-        image: {
-          src: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
-          alt: 'María García',
-        },
-      },
-      {
-        testimonial: `Antes perdía pedidos porque no los anotaba bien. Con Pronto todo llega organizado a la app con confirmación SMS. Ahora sí puedo dormir tranquila sabiendo que no se me escapa ninguna venta.`,
-        name: 'Carmen López',
-        job: 'Pastelera',
-        image: {
-          src: 'https://images.unsplash.com/flagged/photo-1570612861542-284f4c12e75f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
-          alt: 'Carmen López',
-        },
-      },
-      {
-        testimonial:
-          'La IA de Pronto es alucinante. Tomé una foto de mi menú escrito a mano y en 5 minutos tenía el catálogo digital completo. Mis clientes quedan fascinados cuando les envío el link.',
-        name: 'Roberto Mendoza',
-        job: 'Emprendedor',
-        image: {
-          src: 'https://images.unsplash.com/photo-1512361436605-a484bdb34b5f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
-          alt: 'Roberto Mendoza',
-        },
-      },
-    ]}
-    callToAction={{
-      target: '_blank',
-      text: 'Ver más testimonios',
-      href: '#',
-      icon: 'tabler:chevron-right',
-    }}
-  />
 
   <!-- FAQs Widget ******************* -->
 
