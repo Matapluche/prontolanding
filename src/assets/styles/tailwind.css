@@ -37,6 +37,12 @@
   background-color: var(--aw-color-bg-page);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 @utility bg-dark {
   background-color: var(--aw-color-bg-page-dark);
 }

@@ -26,6 +26,12 @@ const whenExternalScripts = (items: (() => AstroIntegration) | (() => AstroInteg
 export default defineConfig({
   output: 'static',
 
+  redirects: {
+    '/services': '/#features',
+    '/homes/saas': '/',
+    '/homes/mobile-app': '/app',
+  },
+
   integrations: [
     sitemap(),
     mdx(),

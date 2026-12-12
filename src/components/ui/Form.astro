@@ -1,87 +1,196 @@
 ---
 import type { Form as Props } from '~/types';
 import Button from '~/components/ui/Button.astro';
+import { CONTACT_WEBHOOK_URL } from '~/utils/webhook';
 
-const { inputs, textarea, disclaimer, button = 'Contact us', description = '' } = Astro.props;
+const { inputs, textarea, disclaimer, button = 'Enviar mensaje', description = '' } = Astro.props;
 ---
 
-<form>
-  {
-    inputs &&
-      inputs.map(
-        ({ type = 'text', name, label = '', autocomplete = 'on', placeholder = '' }) =>
-          name && (
-            <div class="mb-6">
-              {label && (
-                <label for={name} class="block text-sm font-medium">
-                  {label}
-                </label>
-              )}
-              <input
-                type={type}
-                name={name}
-                id={name}
-                autocomplete={autocomplete}
-                placeholder={placeholder}
-                class="py-3 px-4 block w-full text-md rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900"
-              />
-            </div>
-          )
-      )
-  }
+<div class="relative">
+  <form id="form-contacto" data-webhook={CONTACT_WEBHOOK_URL}>
+    {
+      inputs &&
+        inputs.map(
+          ({ type = 'text', name, label = '', autocomplete = 'on', placeholder = '' }) =>
+            name && (
+              <div class="mb-6">
+                {label && (
+                  <label for={name} class="block text-sm font-medium">
+                    {label}
+                  </label>
+                )}
+                <input
+                  type={type}
+                  name={name}
+                  id={name}
+                  required
+                  autocomplete={autocomplete}
+                  placeholder={placeholder}
+                  class="py-3 px-4 block w-full text-md rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900"
+                />
+              </div>
+            )
+        )
+    }
 
-  {
-    textarea && (
-      <div>
-        <label for="textarea" class="block text-sm font-medium">
-          {textarea.label}
-        </label>
-        <textarea
-          id="textarea"
-          name={textarea.name ? textarea.name : 'message'}
-          rows={textarea.rows ? textarea.rows : 4}
-          placeholder={textarea.placeholder}
-          class="py-3 px-4 block w-full text-md rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900"
-        />
-      </div>
-    )
-  }
-
-  {
-    disclaimer && (
-      <div class="mt-3 flex items-start">
-        <div class="flex mt-0.5">
-          <input
-            id="disclaimer"
-            name="disclaimer"
-            type="checkbox"
-            class="cursor-pointer mt-1 py-3 px-4 block w-full text-md rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900"
+    {
+      textarea && (
+        <div>
+          <label for="textarea" class="block text-sm font-medium">
+            {textarea.label}
+          </label>
+          <textarea
+            id="textarea"
+            name={textarea.name ? textarea.name : 'message'}
+            required
+            rows={textarea.rows ? textarea.rows : 4}
+            placeholder={textarea.placeholder}
+            class="py-3 px-4 block w-full text-md rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900"
           />
         </div>
-        <div class="ml-3">
-          <label for="disclaimer" class="cursor-pointer select-none text-sm text-gray-600 dark:text-gray-400">
-            {disclaimer.label}
-          </label>
+      )
+    }
+
+    {
+      disclaimer && (
+        <div class="mt-3 flex items-start">
+          <div class="flex mt-0.5">
+            <input
+              id="disclaimer"
+              name="disclaimer"
+              type="checkbox"
+              class="cursor-pointer mt-1 py-3 px-4 block w-full text-md rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900"
+            />
+          </div>
+          <div class="ml-3">
+            <label for="disclaimer" class="cursor-pointer select-none text-sm text-gray-600 dark:text-gray-400">
+              {disclaimer.label}
+            </label>
+          </div>
         </div>
-      </div>
-    )
+      )
+    }
+
+    <div
+      id="contacto-error"
+      role="alert"
+      class="mt-5 rounded-lg border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/40 px-4 py-3 text-sm text-red-700 dark:text-red-300"
+      hidden
+    >
+      No pudimos enviar tu mensaje. Verifica tu conexión e inténtalo de nuevo.
+    </div>
+
+    {
+      button && (
+        <div class="mt-10 grid">
+          <Button variant="primary" type="submit" id="btn-submit-contacto">
+            <span
+              data-btn-spinner
+              class="hidden h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white"
+              aria-hidden="true"
+            />
+            <span data-btn-label>{button}</span>
+          </Button>
+        </div>
+      )
+    }
+
+    {
+      description && (
+        <div class="mt-3 text-center">
+          <p class="text-sm text-gray-600 dark:text-gray-400">{description}</p>
+        </div>
+      )
+    }
+  </form>
+
+  <div id="contacto-success" role="status" class="hidden text-center py-6" hidden>
+    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">¡Mensaje enviado!</h3>
+    <p class="text-muted max-w-md mx-auto">Gracias por escribirnos. Te responderemos a la brevedad.</p>
+  </div>
+</div>
+
+<script>
+  function initContacto(): void {
+    const form = document.getElementById('form-contacto');
+    if (!(form instanceof HTMLFormElement) || form.dataset.bound === 'true') return;
+    form.dataset.bound = 'true';
+
+    const webhook = (form.dataset.webhook ?? '').trim();
+    const submitBtn = document.getElementById('btn-submit-contacto');
+    const errorBox = document.getElementById('contacto-error');
+    const successBox = document.getElementById('contacto-success');
+    if (!(submitBtn instanceof HTMLButtonElement)) return;
+
+    const btnLabel = submitBtn.querySelector('[data-btn-label]');
+    const btnSpinner = submitBtn.querySelector('[data-btn-spinner]');
+    const originalLabel = btnLabel?.textContent ?? 'Enviar mensaje';
+
+    const setLoading = (loading: boolean): void => {
+      submitBtn.disabled = loading;
+      if (btnLabel) btnLabel.textContent = loading ? 'Enviando…' : originalLabel;
+      btnSpinner?.classList.toggle('hidden', !loading);
+    };
+
+    form.addEventListener('submit', async (event: Event) => {
+      event.preventDefault();
+      if (errorBox) errorBox.hidden = true;
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      if (!webhook) {
+        if (errorBox) {
+          errorBox.textContent = 'El formulario aún no está configurado. Contacta al equipo de Pronto.';
+          errorBox.hidden = false;
+        }
+        return;
+      }
+
+      const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+      const payload = {
+        name: data.name ?? '',
+        email: data.email ?? '',
+        message: data.message ?? '',
+        disclaimer: form.querySelector<HTMLInputElement>('#disclaimer')?.checked ? 'true' : 'false',
+        submitted_at: new Date().toISOString(),
+        source: 'contact-page',
+        page_url: window.location.href,
+      };
+
+      setLoading(true);
+      try {
+        const response = await fetch(webhook, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (!response.ok) throw new Error(`Webhook responded ${response.status}`);
+
+        const result = (await response.json().catch(() => null)) as Record<string, unknown> | null;
+        const isSuccess =
+          result != null && (result.isSucess === 'true' || result.isSucess === true || result.isSuccess === true);
+        if (!isSuccess) throw new Error('Webhook responded isSucess=false');
+
+        form.hidden = true;
+        if (successBox) {
+          successBox.hidden = false;
+          successBox.classList.remove('hidden');
+        }
+        successBox?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch {
+        if (errorBox) {
+          errorBox.textContent = 'No pudimos enviar tu mensaje. Verifica tu conexión e inténtalo de nuevo.';
+          errorBox.hidden = false;
+        }
+      } finally {
+        setLoading(false);
+      }
+    });
   }
 
-  {
-    button && (
-      <div class="mt-10 grid">
-        <Button variant="primary" type="submit">
-          {button}
-        </Button>
-      </div>
-    )
-  }
-
-  {
-    description && (
-      <div class="mt-3 text-center">
-        <p class="text-sm text-gray-600 dark:text-gray-400">{description}</p>
-      </div>
-    )
-  }
-</form>
+  initContacto();
+  document.addEventListener('astro:after-swap', initContacto);
+</script>
